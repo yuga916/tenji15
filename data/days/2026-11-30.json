@@ -1219,21 +1219,21 @@
     "raceNo": 1,
     "name": "朝1戦",
     "seriesTitle": "ボートレース唐 津 11月30日 ニッカン・コム杯 第 5日",
-    "status": "pre",
+    "status": "signal",
     "closeTime": "08:47",
-    "windDir": "—",
-    "windSpeed": 0,
-    "wave": 0,
+    "windDir": "晴",
+    "windSpeed": 4,
+    "wave": 4,
     "inEscapeProbPre": 88,
     "inEscapeProb": 88,
-    "inNote": "唐津の基準値(53%)を1号艇と対抗勢の力関係で補正した事前値です。展示確定後に更新されます。",
+    "inNote": "展示タイム公開前のため、現在は事前評価ベースの88%です(展示公開後5分以内に更新)。",
     "kimarite": {
       "nige": 0.88,
       "makuri": 0.05,
       "sashi": 0.05,
       "other": 0.02
     },
-    "kimariteNote": "事前のスリット想定は枠なり。展示ST確定後に更新されます。",
+    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
     "entries": [
       {
         "lane": 1,
@@ -1245,7 +1245,12 @@
         "motorRate": 34.88,
         "weight": 52,
         "preProb": 0.809,
-        "aiProb": 0.809
+        "aiProb": 0.779,
+        "exWeight": 52,
+        "liveNotes": [
+          "風4mでイン評価を補正(×0.97)"
+        ],
+        "marketProb": 0.78
       },
       {
         "lane": 2,
@@ -1257,7 +1262,12 @@
         "motorRate": 24.39,
         "weight": 57,
         "preProb": 0.053,
-        "aiProb": 0.053
+        "aiProb": 0.061,
+        "exWeight": 55.6,
+        "liveNotes": [
+          "体重が番組表より1.4kg減(57→55.6kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.11
       },
       {
         "lane": 3,
@@ -1269,7 +1279,12 @@
         "motorRate": 27.5,
         "weight": 49,
         "preProb": 0.029,
-        "aiProb": 0.029
+        "aiProb": 0.031,
+        "exWeight": 50,
+        "liveNotes": [
+          "体重が番組表より1.0kg増(49→50kg)でマイナス"
+        ],
+        "marketProb": 0.055
       },
       {
         "lane": 4,
@@ -1281,7 +1296,12 @@
         "motorRate": 32.56,
         "weight": 53,
         "preProb": 0.07,
-        "aiProb": 0.07
+        "aiProb": 0.08,
+        "exWeight": 52,
+        "liveNotes": [
+          "体重が番組表より1.0kg減(53→52kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.055
       },
       {
         "lane": 5,
@@ -1293,7 +1313,8 @@
         "motorRate": 26.19,
         "weight": 50,
         "preProb": 0.034,
-        "aiProb": 0.034
+        "aiProb": 0.038,
+        "exWeight": 49.5
       },
       {
         "lane": 6,
@@ -1305,13 +1326,39 @@
         "motorRate": 41.67,
         "weight": 50,
         "preProb": 0.005,
-        "aiProb": 0.005
+        "aiProb": 0.011,
+        "exWeight": 50
       }
     ],
-    "signals": [],
-    "verdict": "事前評価: 唐津のイン逃げ確率は88%想定。本命候補は1号艇・中島昂章(A2・事前勝率81%)、対抗は4号艇・小林基樹(同7%)。これは展示前の暫定です。締切15分前の展示反映後、歪みが出ればシグナルが点灯します。",
-    "updatedAt": "2026-11-29T23:20:28.554Z",
-    "modelVersion": "v0.4.0-multifactor"
+    "signals": [
+      {
+        "time": "08:25",
+        "type": "parts",
+        "impact": "neutral",
+        "text": "1号艇・中島昂章: 風4mでイン評価を補正(×0.97)"
+      },
+      {
+        "time": "08:25",
+        "type": "parts",
+        "impact": "up",
+        "text": "2号艇・松尾基成: 体重が番組表より1.4kg減(57→55.6kg)=軽量化でプラス"
+      },
+      {
+        "time": "08:25",
+        "type": "parts",
+        "impact": "down",
+        "text": "3号艇・近藤来希: 体重が番組表より1.0kg増(49→50kg)でマイナス"
+      },
+      {
+        "time": "08:25",
+        "type": "parts",
+        "impact": "up",
+        "text": "4号艇・小林基樹: 体重が番組表より1.0kg減(53→52kg)=軽量化でプラス"
+      }
+    ],
+    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・中島昂章(現時点のAI勝率78%)。展示タイムの公開後5分以内に最終評価へ更新します。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は88%。オッズは締切まで変動します。",
+    "updatedAt": "2026-11-29T23:25:32.113Z",
+    "modelVersion": "v0.4.0-live"
   },
   {
     "raceId": "karatsu-2026-11-30-2",
@@ -4885,15 +4932,15 @@
     "windSpeed": 0,
     "wave": 1,
     "inEscapeProbPre": 84,
-    "inEscapeProb": 84,
-    "inNote": "展示タイム公開前のため、現在は事前評価ベースの84%です(展示公開後5分以内に更新)。",
+    "inEscapeProb": 89,
+    "inNote": "事前84%から展示反映で89%に更新。1号艇の展示偏差は+1.3σ。",
     "kimarite": {
-      "nige": 0.84,
-      "makuri": 0.07,
-      "sashi": 0.07,
-      "other": 0.02
+      "nige": 0.89,
+      "makuri": 0.05,
+      "sashi": 0.05,
+      "other": 0.01
     },
-    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
+    "kimariteNote": "展示ST・展示タイムを反映した展開確率です。",
     "entries": [
       {
         "lane": 1,
@@ -4905,14 +4952,18 @@
         "motorRate": 31.2,
         "weight": 53,
         "preProb": 0.809,
-        "aiProb": 0.809,
+        "aiProb": 0.873,
         "exWeight": 52,
         "liveNotes": [
           "体重が番組表より1.0kg減(53→52kg)=軽量化でプラス"
         ],
         "course": 1,
         "exCourse": 1,
-        "exSt": -0.07
+        "exSt": -0.07,
+        "exTime": 6.7,
+        "exDev": 1.3,
+        "tilt": -0.5,
+        "marketProb": 0.614
       },
       {
         "lane": 2,
@@ -4924,11 +4975,15 @@
         "motorRate": 29.85,
         "weight": 53,
         "preProb": 0.088,
-        "aiProb": 0.085,
+        "aiProb": 0.053,
         "exWeight": 53,
         "course": 2,
         "exCourse": 2,
-        "exSt": -0.06
+        "exSt": -0.06,
+        "exTime": 6.77,
+        "exDev": -0.3,
+        "tilt": 0,
+        "marketProb": 0.046
       },
       {
         "lane": 3,
@@ -4940,11 +4995,15 @@
         "motorRate": 22.14,
         "weight": 48,
         "preProb": 0.035,
-        "aiProb": 0.034,
+        "aiProb": 0.013,
         "exWeight": 47.3,
         "course": 3,
         "exCourse": 3,
-        "exSt": -0.09
+        "exSt": -0.09,
+        "exTime": 6.83,
+        "exDev": -1.7,
+        "tilt": -0.5,
+        "marketProb": 0.025
       },
       {
         "lane": 4,
@@ -4960,7 +5019,11 @@
         "exWeight": 45.5,
         "course": 4,
         "exCourse": 4,
-        "exSt": -0.08
+        "exSt": -0.08,
+        "exTime": 6.71,
+        "exDev": 1.1,
+        "tilt": 0,
+        "marketProb": 0.205
       },
       {
         "lane": 5,
@@ -4972,14 +5035,17 @@
         "motorRate": 31.88,
         "weight": 57,
         "preProb": 0.024,
-        "aiProb": 0.024,
+        "aiProb": 0.018,
         "exWeight": 55.2,
         "liveNotes": [
           "体重が番組表より1.8kg減(57→55.2kg)=軽量化でプラス"
         ],
         "course": 5,
         "exCourse": 5,
-        "exSt": 0.01
+        "exSt": 0.01,
+        "exTime": 6.75,
+        "exDev": 0.2,
+        "tilt": -0.5
       },
       {
         "lane": 6,
@@ -4991,29 +5057,63 @@
         "motorRate": 32.52,
         "weight": 52,
         "preProb": 0.005,
-        "aiProb": 0.01,
+        "aiProb": 0.006,
         "exWeight": 51.5,
         "course": 6,
         "exCourse": 6,
-        "exSt": -0.08
+        "exSt": -0.08,
+        "exTime": 6.78,
+        "exDev": -0.5,
+        "tilt": 0,
+        "marketProb": 0.11
       }
     ],
     "signals": [
       {
-        "time": "08:20",
+        "time": "08:25",
+        "type": "extime",
+        "impact": "up",
+        "text": "1号艇・河合佑樹の展示タイムがレース内偏差+1.3σ。当日気配が上向きのサイン。"
+      },
+      {
+        "time": "08:25",
+        "type": "extime",
+        "impact": "down",
+        "text": "3号艇・西澤日花の展示タイムがレース内偏差-1.7σ。当日気配が下向きのサイン。"
+      },
+      {
+        "time": "08:25",
+        "type": "gap",
+        "impact": "up",
+        "text": "1号艇・河合佑樹: AI評価87%に対し市場は61%。+26ptの歪み(市場が織り込んでいない可能性)。"
+      },
+      {
+        "time": "08:25",
+        "type": "gap",
+        "impact": "down",
+        "text": "4号艇・藤田美代: 市場21%に対しAI評価は4%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:25",
+        "type": "gap",
+        "impact": "down",
+        "text": "6号艇・中井海仁: 市場11%に対しAI評価は1%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:25",
         "type": "parts",
         "impact": "up",
         "text": "1号艇・河合佑樹: 体重が番組表より1.0kg減(53→52kg)=軽量化でプラス"
       },
       {
-        "time": "08:20",
+        "time": "08:25",
         "type": "parts",
         "impact": "up",
         "text": "5号艇・下田哲也: 体重が番組表より1.8kg減(57→55.2kg)=軽量化でプラス"
       }
     ],
-    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・河合佑樹(現時点のAI勝率81%)。展示タイムの公開後5分以内に最終評価へ更新します。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は84%。オッズは締切まで変動します。",
-    "updatedAt": "2026-11-29T23:20:30.712Z",
+    "verdict": "直前最終評価: 本命候補は1号艇・河合佑樹(展示反映後AI勝率87%)。妙味は1号艇・河合佑樹(歪み+26pt)。イン逃げ確率は89%。オッズは締切まで変動します。",
+    "updatedAt": "2026-11-29T23:25:28.410Z",
     "modelVersion": "v0.4.0-live"
   },
   {

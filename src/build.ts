@@ -2531,8 +2531,8 @@ ${features.length > 0 ? `<ul style="list-style:none;">${featLinks}</ul>` : `<p s
       .map((r) => `<li style="margin-bottom:8px;"><a href="${venueBase}${racePath(r)}">${dateLabel(r.dateISO)} 第${r.raceNo}R ${esc(r.name)} の直前予想・結果</a></li>`)
       .join("\n");
     const html = articlePage({
-      title: `${venue}競艇の予想と特徴データ(イン逃げ実測率・決まり手・平均配当)｜競艇チョクゼン`,
-      metaDesc: `${venue}競艇(ボートレース${venue})の直前予想と特徴データ。${metaToday}イン逃げ実測率・決まり手分布・平均払戻を公式結果から自動集計。`,
+      title: `${venue}競艇の予想【今日の全レースAI本命・展示反映】特徴データ｜競艇チョクゼン`,
+      metaDesc: `${venue}競艇(ボートレース${venue})の今日の予想。${metaToday}締切15分前の展示航走を反映して全レースのAI本命・3連単の買い目を5分ごとに更新。イン逃げ率・決まり手・平均配当の実測データも掲載。`,
       path: `races/${slug}/`,
       base: venueBase,
       crumbs: [["ホーム", venueBase], [`${venue}競艇`]],
@@ -2543,7 +2543,7 @@ ${features.length > 0 ? `<ul style="list-style:none;">${featLinks}</ul>` : `<p s
             mainEntity: venueFaq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
           }]
         : undefined,
-      bodyHtml: `<h1>${esc(venue)}競艇場の特徴データと直前予想</h1>
+      bodyHtml: `<h1>${esc(venue)}競艇の予想(今日の全レース)と特徴データ</h1>
 <div class="fav-toggle" data-fav="${slug}" data-fav-name="${esc(venue)}"></div>
 <p style="color:var(--muted);">${esc(venue)}競艇の今日の予想(全レースAI本命・締切時刻)と、結果アーカイブから毎日自動更新する実測傾向をまとめたページです。</p>
 ${todayHtml}
@@ -2619,8 +2619,8 @@ ${isToday ? `<p style="font-size:12.5px; color:var(--muted);">当日まとめ: <
   ];
   const racersFaqHtml = `<section><h2>競艇選手についてよくある質問</h2>${RACERS_FAQ.map((x) => `<h3 style="font-size:14.5px; margin:14px 0 6px;">${esc(x.q)}</h3><p style="color:var(--muted);">${esc(x.a)}</p>`).join("\n")}</section>`;
   const racersIndex = articlePage({
-    title: "競艇選手一覧表｜ボートレーサーの成績・AI評価データ｜競艇チョクゼン",
-    metaDesc: "ボートレーサーの出走予定・直近成績・AI事前評価・結果記録を登録番号別に自動集計。公式配布データに基づく選手データベース。",
+    title: `競艇選手一覧・データ一覧表(${racerList.length.toLocaleString()}人)｜ボートレーサーの勝率・成績｜競艇チョクゼン`,
+    metaDesc: `競艇選手(ボートレーサー)${racerList.length.toLocaleString()}人のデータ一覧表。級別・勝率・コース別成績・平均ST・出走予定を登録番号別に掲載。公式配布データから毎日自動更新。`,
     path: "racers/",
     base: racersBase,
     crumbs: [["ホーム", racersBase], ["選手一覧"]],
@@ -2635,7 +2635,7 @@ ${isToday ? `<p style="font-size:12.5px; color:var(--muted);">当日まとめ: <
         })),
       },
     ],
-    bodyHtml: `<h1>競艇選手一覧表 — 成績・AI評価データ</h1>
+    bodyHtml: `<h1>競艇選手一覧 — ボートレーサーのデータ一覧表</h1>
 <p style="color:var(--muted);">全国約1,600人のボートレーサーのうち、当サイトのアーカイブに登場した選手のページを自動生成しています(毎日更新・拡大中)。アイコンの色は級別(金=A1・銀=A2・水色=B1・灰=B2)です。</p>
 ${racerList.length > 0 ? `<ul style="list-style:none;">${racerLinks}</ul>` : `<p style="color:var(--muted);">蓄積中です。出走データが貯まると選手ページがここに追加されます。</p>`}
 ${racersFaqHtml}`,

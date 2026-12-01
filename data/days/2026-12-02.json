@@ -13,15 +13,15 @@
     "windSpeed": 0,
     "wave": 1,
     "inEscapeProbPre": 88,
-    "inEscapeProb": 88,
-    "inNote": "展示タイム公開前のため、現在は事前評価ベースの88%です(展示公開後5分以内に更新)。",
+    "inEscapeProb": 85,
+    "inNote": "事前88%から展示反映で85%に更新。1号艇の展示偏差は-0.1σ。",
     "kimarite": {
-      "nige": 0.88,
-      "makuri": 0.05,
-      "sashi": 0.05,
+      "nige": 0.85,
+      "makuri": 0.07,
+      "sashi": 0.06,
       "other": 0.02
     },
-    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
+    "kimariteNote": "進入変化を反映した展開確率です。",
     "entries": [
       {
         "lane": 1,
@@ -33,9 +33,15 @@
         "motorRate": 26.17,
         "weight": 53,
         "preProb": 0.836,
-        "aiProb": 0.834,
+        "aiProb": 0.794,
         "exWeight": 52.4,
-        "marketProb": 0.744
+        "marketProb": 0.572,
+        "exTime": 6.75,
+        "exDev": -0.1,
+        "course": 1,
+        "exCourse": 1,
+        "exSt": 0.08,
+        "tilt": -0.5
       },
       {
         "lane": 2,
@@ -47,12 +53,18 @@
         "motorRate": 30.14,
         "weight": 57,
         "preProb": 0.038,
-        "aiProb": 0.039,
+        "aiProb": 0.051,
         "exWeight": 55.5,
         "liveNotes": [
           "体重が番組表より1.5kg減(57→55.5kg)=軽量化でプラス"
         ],
-        "marketProb": 0.057
+        "marketProb": 0.085,
+        "exTime": 6.73,
+        "exDev": 0.8,
+        "course": 2,
+        "exCourse": 2,
+        "exSt": 0.1,
+        "tilt": 0
       },
       {
         "lane": 3,
@@ -64,9 +76,15 @@
         "motorRate": 25.37,
         "weight": 53,
         "preProb": 0.02,
-        "aiProb": 0.02,
+        "aiProb": 0.017,
         "exWeight": 53.2,
-        "marketProb": 0.028
+        "marketProb": 0.103,
+        "exTime": 6.76,
+        "exDev": -0.5,
+        "course": 3,
+        "exCourse": 3,
+        "exSt": -0.02,
+        "tilt": 0
       },
       {
         "lane": 4,
@@ -78,9 +96,15 @@
         "motorRate": 38.41,
         "weight": 51,
         "preProb": 0.065,
-        "aiProb": 0.065,
+        "aiProb": 0.02,
         "exWeight": 51,
-        "marketProb": 0.057
+        "marketProb": 0.12,
+        "exTime": 6.79,
+        "exDev": -1.9,
+        "course": 5,
+        "exCourse": 5,
+        "exSt": 0.04,
+        "tilt": 0
       },
       {
         "lane": 5,
@@ -92,9 +116,15 @@
         "motorRate": 32.31,
         "weight": 52,
         "preProb": 0.017,
-        "aiProb": 0.017,
+        "aiProb": 0.011,
         "exWeight": 52,
-        "marketProb": 0.028
+        "marketProb": 0.051,
+        "exTime": 6.73,
+        "exDev": 0.8,
+        "course": 6,
+        "exCourse": 6,
+        "exSt": 0.04,
+        "tilt": 0
       },
       {
         "lane": 6,
@@ -106,36 +136,66 @@
         "motorRate": 30.88,
         "weight": 56,
         "preProb": 0.024,
-        "aiProb": 0.025,
+        "aiProb": 0.107,
         "exWeight": 53.7,
         "liveNotes": [
           "体重が番組表より2.3kg減(56→53.7kg)=軽量化でプラス"
         ],
-        "marketProb": 0.086
+        "marketProb": 0.069,
+        "exTime": 6.73,
+        "exDev": 0.8,
+        "course": 4,
+        "exCourse": 4,
+        "exSt": -0.07,
+        "tilt": 0
       }
     ],
     "signals": [
       {
-        "time": "08:30",
-        "type": "gap",
-        "impact": "up",
-        "text": "1号艇・伊久間陽: AI評価83%に対し市場は74%。+9ptの歪み(市場が織り込んでいない可能性)。"
+        "time": "08:35",
+        "type": "extime",
+        "impact": "down",
+        "text": "4号艇・長谷川暖の展示タイムがレース内偏差-1.9σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
+        "type": "formation",
+        "impact": "neutral",
+        "text": "進入が枠なりから変化(4号艇→5コース、5号艇→6コース、6号艇→4コース)。全艇の勝率をコース基準で再計算しました。"
+      },
+      {
+        "time": "08:35",
+        "type": "gap",
+        "impact": "up",
+        "text": "1号艇・伊久間陽: AI評価79%に対し市場は57%。+22ptの歪み(市場が織り込んでいない可能性)。"
+      },
+      {
+        "time": "08:35",
+        "type": "gap",
+        "impact": "down",
+        "text": "3号艇・中野夢斗: 市場10%に対しAI評価は2%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:35",
+        "type": "gap",
+        "impact": "down",
+        "text": "4号艇・長谷川暖: 市場12%に対しAI評価は2%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:35",
         "type": "parts",
         "impact": "up",
         "text": "2号艇・倉田茂将: 体重が番組表より1.5kg減(57→55.5kg)=軽量化でプラス"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "parts",
         "impact": "up",
         "text": "6号艇・下河誉史: 体重が番組表より2.3kg減(56→53.7kg)=軽量化でプラス"
       }
     ],
-    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・伊久間陽(現時点のAI勝率83%)。展示タイムの公開後5分以内に最終評価へ更新します。妙味は1号艇・伊久間陽(歪み+9pt)。イン逃げ確率は88%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-01T23:30:39.788Z",
+    "verdict": "直前最終評価: 本命候補は1号艇・伊久間陽(展示反映後AI勝率79%)。妙味は1号艇・伊久間陽(歪み+22pt)。イン逃げ確率は85%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-01T23:35:29.197Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -4981,7 +5041,7 @@
         "exCourse": 1,
         "exSt": 0.12,
         "tilt": 0,
-        "marketProb": 0.718
+        "marketProb": 0.612
       },
       {
         "lane": 2,
@@ -5004,7 +5064,7 @@
         "exCourse": 2,
         "exSt": 0.05,
         "tilt": 0,
-        "marketProb": 0.051
+        "marketProb": 0.11
       },
       {
         "lane": 3,
@@ -5024,7 +5084,7 @@
         "exCourse": 3,
         "exSt": -0.03,
         "tilt": -0.5,
-        "marketProb": 0.051
+        "marketProb": 0.066
       },
       {
         "lane": 4,
@@ -5044,7 +5104,7 @@
         "exCourse": 4,
         "exSt": 0.01,
         "tilt": 0,
-        "marketProb": 0.138
+        "marketProb": 0.122
       },
       {
         "lane": 5,
@@ -5067,7 +5127,7 @@
         "exCourse": 5,
         "exSt": -0.12,
         "tilt": -0.5,
-        "marketProb": 0.017
+        "marketProb": 0.052
       },
       {
         "lane": 6,
@@ -5087,43 +5147,43 @@
         "exCourse": 6,
         "exSt": -0.13,
         "tilt": 0,
-        "marketProb": 0.025
+        "marketProb": 0.038
       }
     ],
     "signals": [
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "extime",
         "impact": "down",
         "text": "3号艇・五反田忍の展示タイムがレース内偏差-2σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "gap",
         "impact": "up",
-        "text": "1号艇・船岡洋一: AI評価81%に対し市場は72%。+9ptの歪み(市場が織り込んでいない可能性)。"
+        "text": "1号艇・船岡洋一: AI評価81%に対し市場は61%。+19ptの歪み(市場が織り込んでいない可能性)。"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "parts",
         "impact": "neutral",
         "text": "1号艇・船岡洋一: 部品交換(キャブ&nbsp;)=足に不満があり手を入れたサインでマイナス／体重が番組表より1.3kg減(54→52.7kg)=軽量化でプラス"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "parts",
         "impact": "down",
         "text": "2号艇・樫葉新心: 体重が番組表より1.0kg増(45→46kg)でマイナス"
       },
       {
-        "time": "08:30",
+        "time": "08:35",
         "type": "parts",
         "impact": "down",
         "text": "5号艇・中村紋夕: 体重が番組表より1.0kg増(45→46kg)でマイナス"
       }
     ],
-    "verdict": "直前最終評価: 本命候補は1号艇・船岡洋一(展示反映後AI勝率81%)。妙味は1号艇・船岡洋一(歪み+9pt)。イン逃げ確率は83%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-01T23:30:36.240Z",
+    "verdict": "直前最終評価: 本命候補は1号艇・船岡洋一(展示反映後AI勝率81%)。妙味は1号艇・船岡洋一(歪み+19pt)。イン逃げ確率は83%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-01T23:35:32.865Z",
     "modelVersion": "v0.4.0-live"
   },
   {

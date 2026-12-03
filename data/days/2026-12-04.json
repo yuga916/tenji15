@@ -1230,21 +1230,21 @@
     "dateISO": "2026-12-04",
     "raceNo": 1,
     "name": "朝1戦",
-    "status": "pre",
+    "status": "signal",
     "closeTime": "08:35",
-    "windDir": "—",
+    "windDir": "晴",
     "windSpeed": 0,
-    "wave": 0,
+    "wave": 1,
     "inEscapeProbPre": 69,
     "inEscapeProb": 69,
-    "inNote": "唐津の基準値(53%)を1号艇と対抗勢の力関係で補正した事前値です。展示確定後に更新されます。",
+    "inNote": "展示タイム公開前のため、現在は事前評価ベースの69%です(展示公開後5分以内に更新)。",
     "kimarite": {
       "nige": 0.69,
       "makuri": 0.14,
       "sashi": 0.13,
       "other": 0.04
     },
-    "kimariteNote": "事前のスリット想定は枠なり。展示ST確定後に更新されます。",
+    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
     "entries": [
       {
         "lane": 1,
@@ -1256,7 +1256,12 @@
         "motorRate": 26.67,
         "weight": 54,
         "preProb": 0.692,
-        "aiProb": 0.692
+        "aiProb": 0.693,
+        "exWeight": 52.3,
+        "liveNotes": [
+          "体重が番組表より1.7kg減(54→52.3kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.25
       },
       {
         "lane": 2,
@@ -1268,7 +1273,9 @@
         "motorRate": 34.09,
         "weight": 52,
         "preProb": 0.149,
-        "aiProb": 0.149
+        "aiProb": 0.145,
+        "exWeight": 52,
+        "marketProb": 0.25
       },
       {
         "lane": 3,
@@ -1280,7 +1287,12 @@
         "motorRate": 19.05,
         "weight": 55,
         "preProb": 0.08,
-        "aiProb": 0.08
+        "aiProb": 0.08,
+        "exWeight": 53.1,
+        "liveNotes": [
+          "体重が番組表より1.9kg減(55→53.1kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.25
       },
       {
         "lane": 4,
@@ -1292,7 +1304,8 @@
         "motorRate": 29.55,
         "weight": 52,
         "preProb": 0.045,
-        "aiProb": 0.045
+        "aiProb": 0.044,
+        "exWeight": 52
       },
       {
         "lane": 5,
@@ -1304,7 +1317,9 @@
         "motorRate": 28.89,
         "weight": 47,
         "preProb": 0.029,
-        "aiProb": 0.029
+        "aiProb": 0.028,
+        "exWeight": 47.4,
+        "marketProb": 0.25
       },
       {
         "lane": 6,
@@ -1316,13 +1331,51 @@
         "motorRate": 34.88,
         "weight": 52,
         "preProb": 0.005,
-        "aiProb": 0.005
+        "aiProb": 0.01,
+        "exWeight": 52
       }
     ],
-    "signals": [],
-    "verdict": "事前評価: 唐津のイン逃げ確率は69%想定。本命候補は1号艇・四宮与寛(A2・事前勝率69%)、対抗は2号艇・蒲原健太(同15%)。これは展示前の暫定です。締切15分前の展示反映後、歪みが出ればシグナルが点灯します。",
-    "updatedAt": "2026-12-03T23:01:00.296Z",
-    "modelVersion": "v0.4.0-multifactor"
+    "signals": [
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "up",
+        "text": "1号艇・四宮与寛: AI評価69%に対し市場は25%。+44ptの歪み(市場が織り込んでいない可能性)。"
+      },
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "down",
+        "text": "2号艇・蒲原健太: 市場25%に対しAI評価は14%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "down",
+        "text": "3号艇・生方靖亜: 市場25%に対しAI評価は8%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "down",
+        "text": "5号艇・土屋蘭: 市場25%に対しAI評価は3%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "up",
+        "text": "1号艇・四宮与寛: 体重が番組表より1.7kg減(54→52.3kg)=軽量化でプラス"
+      },
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "up",
+        "text": "3号艇・生方靖亜: 体重が番組表より1.9kg減(55→53.1kg)=軽量化でプラス"
+      }
+    ],
+    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・四宮与寛(現時点のAI勝率69%)。展示タイムの公開後5分以内に最終評価へ更新します。妙味は1号艇・四宮与寛(歪み+44pt)。イン逃げ確率は69%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-03T23:10:32.889Z",
+    "modelVersion": "v0.4.0-live"
   },
   {
     "raceId": "karatsu-2026-12-04-2",

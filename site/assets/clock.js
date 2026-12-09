@@ -20,22 +20,35 @@
       var close = new Date(el.getAttribute("data-close")).getTime();
       var diff = close - now;
       var base = "次 " + el.getAttribute("data-race") + "R " + el.getAttribute("data-close").slice(11, 16);
-      if (diff <= 0) { el.textContent = base + "(締切)"; el.style.color = "var(--dim)"; return; }
+      if (diff <= 0) { if (el.textContent !== base + "(締切)") { el.textContent = base + "(締切)"; el.style.color = "var(--dim)"; } return; }
       var m = Math.floor(diff / 60000);
-      el.textContent = base + (m < 60 ? "(あと" + m + "分)" : "");
-      el.style.color = diff <= 5 * 60000 ? "#ff5a5a" : diff <= 10 * 60000 ? "#ffd84d" : "var(--text)";
+      var txt = base + (m < 60 ? "(あと" + m + "分)" : "");
+      if (el.textContent !== txt) el.textContent = txt;
+      var c = diff <= 5 * 60000 ? "#ff5a5a" : diff <= 10 * 60000 ? "#ffd84d" : "var(--text)";
+      if (el.getAttribute("data-col") !== c) { el.setAttribute("data-col", c); el.style.color = c; }
       if (!best || diff < best.diff) best = { diff: diff, el: el };
     });
     if (clock) {
-      var j = new Date(now + 9 * 3600000);
-      var t = pad(j.getUTCHours()) + ":" + pad(j.getUTCMinutes()) + ":" + pad(j.getUTCSeconds());
-      var nx = "";
-      if (best) {
-        var s = Math.floor(best.diff / 1000);
-        var col = best.diff <= 5 * 60000 ? "#ff5a5a" : best.diff <= 10 * 60000 ? "#ffd84d" : "var(--cyan)";
-        nx = '<div style="margin-top:10px; font-size:12px; color:var(--muted);">次の締切</div><div style="font-size:14px; font-weight:700;">' + best.el.getAttribute("data-venue") + " " + best.el.getAttribute("data-race") + 'R</div><div style="font-family:var(--font-display); font-size:22px; font-weight:700; color:' + col + ';">あと ' + Math.floor(s / 60) + ":" + pad(s % 60) + "</div>";
+      // 毎秒の書き換えで数字がちらつくという声(2026-12-09)を受け、秒は出さず「分」単位で表示。
+      // 要素は最初に1回だけ作り、文字が変わったときだけ差し替える
+      if (!clock.firstChild) {
+        clock.innerHTML = '<div style="font-size:11px; color:var(--dim);">現在時刻</div><div class="bc-now" style="font-family:var(--font-display); font-size:34px; font-weight:700; letter-spacing:.04em;"></div><div class="bc-nx"><div style="margin-top:10px; font-size:12px; color:var(--muted);">次の締切</div><div class="bc-race" style="font-size:14px; font-weight:700;"></div><div class="bc-left" style="font-family:var(--font-display); font-size:22px; font-weight:700;"></div></div>';
       }
-      clock.innerHTML = '<div style="font-size:11px; color:var(--dim);">現在時刻</div><div style="font-family:var(--font-display); font-size:34px; font-weight:700; letter-spacing:.04em;">' + t + "</div>" + nx;
+      var j = new Date(now + 9 * 3600000);
+      var setText = function (sel, txt) { var el = clock.querySelector(sel); if (el && el.textContent !== txt) el.textContent = txt; };
+      setText(".bc-now", pad(j.getUTCHours()) + ":" + pad(j.getUTCMinutes()));
+      var nxBox = clock.querySelector(".bc-nx");
+      if (best) {
+        nxBox.style.display = "";
+        var m = Math.floor(best.diff / 60000);
+        setText(".bc-race", best.el.getAttribute("data-venue") + " " + best.el.getAttribute("data-race") + "R " + best.el.getAttribute("data-close").slice(11, 16));
+        setText(".bc-left", m >= 1 ? "あと " + m + "分" : "まもなく締切");
+        var col = best.diff <= 5 * 60000 ? "#ff5a5a" : best.diff <= 10 * 60000 ? "#ffd84d" : "var(--cyan)";
+        var left = clock.querySelector(".bc-left");
+        if (left.getAttribute("data-col") !== col) { left.setAttribute("data-col", col); left.style.color = col; }
+      } else {
+        nxBox.style.display = "none";
+      }
     }
   }
   tick();

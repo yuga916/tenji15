@@ -368,14 +368,17 @@ function betSuggestion(r: Race): string {
         ? `<span class="status status-pre" style="font-size:11px;">展示前の予想(締切15分前ごろ更新)</span>`
         : `<span class="status status-verified" style="font-size:11px;">締切時点の最終評価</span>`;
 
-  // 結果確定後は買い目セクションを表示しない(結果データページとして中立に保つ)
-  if (r.status === "verified") return "";
+  // 結果確定後も「締切時点のチョクゼン予想」を残し、どの買い目が当たったかを示す(意見箱の要望・2026-12-09)
+  const done = r.status === "verified" && !!r.result && r.result.finish.length >= 3;
+  const win: WinInfo | undefined = done
+    ? { k3: r.result!.finish.slice(0, 3).join("-"), k2: r.result!.finish.slice(0, 2).join("-"), pay3: r.result!.payout3t, pay2: r.result!.payout2t }
+    : undefined;
 
   const hasEx = r.entries.some((e) => e.exTime !== undefined);
-  const autoNote = hasEx ? "" : `<p style="color:var(--signal); font-size:12px; margin:0 0 10px;">開いたままでOK: 展示タイムが公開されて予想が更新されると、このページは自動で最新に切り替わります。</p>`;
+  const autoNote = hasEx || r.status === "verified" ? "" : `<p style="color:var(--signal); font-size:12px; margin:0 0 10px;">開いたままでOK: 展示タイムが公開されて予想が更新されると、このページは自動で最新に切り替わります。</p>`;
 
-  return `<section data-ev="view_bet_suggestion" data-race-status="${r.status}">
-    <h2>買い目の目安 — 3連単(本命・対抗・穴)と2連単</h2>
+  return `<section data-ev="${win ? "view_past_bets" : "view_bet_suggestion"}" data-race-status="${r.status}">
+    <h2>${win ? `チョクゼン予想(締切時点の買い目)と結果 — 3連単 ${win.k3}` : "買い目の目安 — 3連単(本命・対抗・穴)と2連単"}</h2>
     <div class="card">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
         <span style="color:var(--muted); font-size:12.5px;">本線</span>
@@ -383,8 +386,9 @@ function betSuggestion(r: Race): string {
         ${statusNote}
       </div>
       ${autoNote}
-      ${tiers ? tierTable(tiers, line) : ""}
-      ${exactaRow(r, line)}
+      ${win ? `<p style="font-size:12.5px; color:var(--muted); margin:0 0 8px;">締切時点でこのページに出していた買い目です。<span style="color:#46e0a3; font-weight:700;">緑の枠</span>が結果と一致した組み合わせです(払戻は100円あたり)。</p>` : ""}
+      ${tiers ? tierTable(tiers, line, win) : ""}
+      ${exactaRow(r, line, win)}
       ${gapBoat ? `<p style="color:var(--muted); font-size:12.5px; margin:0 0 10px;">歪み狙い(市場が過小評価): ${a.lane}-${b.lane}-${gapBoat.lane}</p>` : ""}
       <p style="font-size:13px; color:#cfdde6; margin-bottom:4px;">根拠:</p>
       <ul style="font-size:13px; color:#cfdde6; padding-left:18px; line-height:1.9;">
@@ -397,7 +401,7 @@ function betSuggestion(r: Race): string {
 }
 
 /** 2連単(推定確率の上位3点)。回収率は払戻の記録がたまるまで「集計中」 */
-function exactaRow(r: Race, line: (lanes: number[]) => string): string {
+function exactaRow(r: Race, line: (lanes: number[]) => string, win?: WinInfo): string {
   const ex = exactaTop(r, 3);
   if (ex.length < 3) return "";
   const pct = (v: number) => (v * 100 >= 10 ? Math.round(v * 100) : Math.round(v * 1000) / 10);
@@ -407,14 +411,25 @@ function exactaRow(r: Race, line: (lanes: number[]) => string): string {
     : "過去成績は集計中";
   const sum = ex.reduce((a, x) => a + x.prob, 0);
   return `<div style="padding:10px 0; border-top:1px solid rgba(255,255,255,.08); margin-bottom:12px;">
-<div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="color:#b39dff; font-size:14px;">2連単</strong><span style="color:var(--dim); font-size:11.5px;">3点(推定確率の上位)・どれかが当たる推定 約${pct(sum)}%</span></div>
-<div style="display:flex; flex-wrap:wrap; gap:8px 14px;">${ex.map((x) => `<span style="display:inline-flex; align-items:center; gap:3px; font-size:14px; font-weight:700;">${line(x.lanes)}<span style="color:var(--dim); font-size:11px; font-weight:400; margin-left:4px;">${pct(x.prob)}%</span></span>`).join("")}</div>
+<div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="color:#b39dff; font-size:14px;">2連単</strong><span style="color:var(--dim); font-size:11.5px;">3点(推定確率の上位)・どれかが当たる推定 約${pct(sum)}%</span>${win ? hitBadge(ex.some((x) => x.lanes.join("-") === win.k2), win.pay2) : ""}</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px 14px;">${ex.map((x) => comboChip(line(x.lanes), pct(x.prob), !!win && x.lanes.join("-") === win.k2)).join("")}</div>
 <div style="color:var(--dim); font-size:11px; margin-top:5px;">${past}</div>
 </div>`;
 }
 
 /** 本命・対抗・穴の段階表(推定確率と過去成績つき) */
-function tierTable(t: Tiers, line: (lanes: number[]) => string): string {
+interface WinInfo { k3: string; k2: string; pay3: number; pay2?: number }
+/** 結果確定後の「的中/不的中」バッジ */
+function hitBadge(hit: boolean, pay?: number): string {
+  return hit
+    ? `<span style="font-size:11.5px; font-weight:700; color:#05131c; background:#46e0a3; border-radius:999px; padding:1px 9px;">的中${pay ? ` ¥${pay.toLocaleString()}` : ""}</span>`
+    : `<span style="font-size:11.5px; color:var(--dim); border:1px solid rgba(255,255,255,.15); border-radius:999px; padding:1px 9px;">不的中</span>`;
+}
+/** 買い目1点の表示(結果と一致したら緑の枠) */
+function comboChip(lineHtml: string, pctTxt: number, hit: boolean): string {
+  return `<span style="display:inline-flex; align-items:center; gap:3px; font-size:14px; font-weight:700;${hit ? " outline:2px solid #46e0a3; outline-offset:3px; border-radius:6px;" : ""}">${lineHtml}<span style="color:var(--dim); font-size:11px; font-weight:400; margin-left:4px;">${pctTxt}%</span></span>`;
+}
+function tierTable(t: Tiers, line: (lanes: number[]) => string, win?: WinInfo): string {
   const pct = (v: number) => (v * 100 >= 10 ? Math.round(v * 100) : Math.round(v * 1000) / 10);
   const past = (k: TierKey) => {
     const rt = TIER_STATS ? rates(TIER_STATS[k]) : null;
@@ -424,8 +439,8 @@ function tierTable(t: Tiers, line: (lanes: number[]) => string): string {
     if (combos.length === 0) return "";
     const sum = combos.reduce((s, c) => s + c.prob, 0);
     return `<div style="padding:10px 0; border-top:1px solid rgba(255,255,255,.08);">
-<div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="color:${color}; font-size:14px;">${label}</strong><span style="color:var(--dim); font-size:11.5px;">${combos.length}点${note}・どれかが当たる推定 約${pct(sum)}%</span></div>
-<div style="display:flex; flex-wrap:wrap; gap:8px 14px;">${combos.map((c) => `<span style="display:inline-flex; align-items:center; gap:3px; font-size:14px; font-weight:700;">${line(c.lanes)}<span style="color:var(--dim); font-size:11px; font-weight:400; margin-left:4px;">${pct(c.prob)}%</span></span>`).join("")}</div>
+<div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="color:${color}; font-size:14px;">${label}</strong><span style="color:var(--dim); font-size:11.5px;">${combos.length}点${note}・どれかが当たる推定 約${pct(sum)}%</span>${win ? hitBadge(combos.some((c) => c.lanes.join("-") === win.k3), win.pay3) : ""}</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px 14px;">${combos.map((c) => comboChip(line(c.lanes), pct(c.prob), !!win && c.lanes.join("-") === win.k3)).join("")}</div>
 <div style="color:var(--dim); font-size:11px; margin-top:5px;">${past(k)}</div>
 </div>`;
   };
@@ -433,7 +448,7 @@ function tierTable(t: Tiers, line: (lanes: number[]) => string): string {
 ${row("本命", "var(--cyan)", "honmei", t.honmei, "(推定確率の上位)")}
 ${row("対抗", "#3ddc97", "taikou", t.taikou, "(AI評価2位の艇が1着)")}
 ${row("穴", "var(--signal)", "ana", t.ana, "(AI上位2艇以外が1着)")}
-${t.shibori ? `<div style="padding:10px 12px; border-radius:10px; background:rgba(77,216,255,.07); border:1px dashed rgba(77,216,255,.4); font-size:12.5px; color:#cfdde6;">絞るなら2点: <strong>${t.shibori.map((c) => c.lanes.join("-")).join(" / ")}</strong>(AI本命の勝率が${Math.round(SHIBORI_MIN * 100)}%以上のレースのみ表示)<br><span style="color:var(--dim); font-size:11px;">${past("shibori")}</span></div>` : ""}
+${t.shibori ? `<div style="padding:10px 12px; border-radius:10px; background:rgba(77,216,255,.07); border:1px dashed rgba(77,216,255,.4); font-size:12.5px; color:#cfdde6;">絞るなら2点: <strong>${t.shibori.map((c) => c.lanes.join("-")).join(" / ")}</strong>${win ? ` ${hitBadge(t.shibori.some((c) => c.lanes.join("-") === win.k3), win.pay3)}` : ""}(AI本命の勝率が${Math.round(SHIBORI_MIN * 100)}%以上のレースのみ表示)<br><span style="color:var(--dim); font-size:11px;">${past("shibori")}</span></div>` : ""}
 </div>`;
 }
 

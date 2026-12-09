@@ -54,3 +54,19 @@
   tick();
   setInterval(tick, 1000);
 })();
+
+/* ジャンプ表の💛(女子選手出走)表示の切り替え。初期はオフ、設定はこの端末に保存 */
+(function () {
+  var box = document.getElementById("fem-toggle");
+  var rows = document.getElementById("jg-rows");
+  if (!box || !rows) return;
+  var on = false;
+  try { on = localStorage.getItem("kc_show_fem") === "1"; } catch (e) {}
+  box.checked = on;
+  rows.classList.toggle("show-fem", on);
+  box.addEventListener("change", function () {
+    rows.classList.toggle("show-fem", box.checked);
+    try { localStorage.setItem("kc_show_fem", box.checked ? "1" : "0"); } catch (e) {}
+    if (typeof window.gtag === "function") window.gtag("event", "toggle_female_mark", { on: box.checked ? 1 : 0 });
+  });
+})();

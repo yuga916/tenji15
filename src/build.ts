@@ -1058,7 +1058,7 @@ ${ldScripts}
 <meta name="theme-color" content="#050b12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="チョクゼン">
-<link rel="stylesheet" href="${opts.base}assets/styles.css?v=20261110">
+<link rel="stylesheet" href="${opts.base}assets/styles.css?v=20261210">
 ${gaSnippet()}</head><body>
 <header class="site"><div class="wrap"><a class="logo" href="${opts.base}" title="競艇チョクゼン">競艇<span class="num">チョクゼン</span></a>
 <nav class="global"><a href="${opts.base}guide/kanzen-guide/">予想ガイド</a><a href="${opts.base}stats/">データ</a><a href="${opts.base}results/">結果まとめ</a><a href="${opts.base}racers/">選手</a><a href="${opts.base}guide/">用語</a></nav></div></header>
@@ -1335,7 +1335,7 @@ function stubPage(title: string, body: string, base: string): string {
 <meta name="theme-color" content="#050b12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="チョクゼン">
-<link rel="stylesheet" href="${base}assets/styles.css?v=20261110">
+<link rel="stylesheet" href="${base}assets/styles.css?v=20261210">
 ${gaSnippet()}</head><body>
 <header class="site"><div class="wrap"><a class="logo" href="${base}" title="競艇チョクゼン">競艇<span class="num">チョクゼン</span></a></div></header>
 <main class="wrap article"><h1>${title}</h1><p style="color:var(--muted);">${body}</p>
@@ -1975,7 +1975,7 @@ function jumpGrid(todayRaces: Race[], base: string, latestVoice?: VoiceItem): st
       : done || closed
         ? "color:var(--dim); border-color:rgba(255,255,255,.08);"
         : "color:var(--text); border-color:rgba(255,255,255,.2);";
-    return `<a href="${base}${racePath(r)}" title="${esc(r.venue)}${r.raceNo}R 締切${r.closeTime}${done ? "(結果あり)" : ""}" style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:28px; padding:0 6px; border:1px solid; border-radius:7px; font-size:12px; ${style}">${r.raceNo}${femaleCount(r) > 0 ? '<span style="font-size:8px; margin-left:1px;" aria-label="女子選手が出走">💛</span>' : ""}</a>`;
+    return `<a href="${base}${racePath(r)}" title="${esc(r.venue)}${r.raceNo}R 締切${r.closeTime}${done ? "(結果あり)" : ""}" style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:28px; padding:0 6px; border:1px solid; border-radius:7px; font-size:12px; ${style}">${r.raceNo}${femaleCount(r) > 0 ? '<span class="jg-fem" style="font-size:8px; margin-left:1px;" aria-label="女子選手が出走">💛</span>' : ""}</a>`;
   };
   const rowsHtml = rows
     .map(({ v, sorted, next, night, allDone }) => `<div class="jg-row" data-venue="${v.venueSlug}" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.06);">
@@ -1996,7 +1996,8 @@ ${allDone ? '<span style="color:var(--dim); font-size:11.5px; margin-left:auto;"
 <h2 style="font-size:15px; margin:0;">レースへジャンプ <span style="color:var(--dim); font-size:11.5px; font-weight:400;">会場×R・水色は次の締切・${hmJst(BUILD_ISO)}更新</span></h2>
 <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap;"><a href="${base}today/main-races/">各場12R本命</a><a href="${base}today/night/">ナイター</a><a href="${base}today/manshu/">万舟狙い目</a></div>
 </div>
-<p class="fav-hint" style="color:var(--dim); font-size:11.5px; margin:0 0 4px;">☆を押すと会場をお気に入り登録でき、このページの一番上にその会場の次のレースが出ます(この端末に保存・登録不要)。💛は女子選手が出走するレースです。</p>
+<p class="fav-hint" style="color:var(--dim); font-size:11.5px; margin:0 0 4px;">☆を押すと会場をお気に入り登録でき、このページの一番上にその会場の次のレースが出ます(この端末に保存・登録不要)。</p>
+<label class="fem-switch" style="display:inline-flex; align-items:center; gap:6px; color:var(--dim); font-size:11.5px; margin:0 0 4px; cursor:pointer;"><input type="checkbox" id="fem-toggle" style="accent-color:#ffd84d;"> 💛女子選手が出走するレースに印を付ける</label>
 <div id="jg-rows">${rowsHtml}</div>
 </div>`;
 }

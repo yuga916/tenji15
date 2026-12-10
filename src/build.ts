@@ -1095,6 +1095,14 @@ interface RacerAgg {
   aiPickTop2: number;   // うち2着以内
 }
 
+/** トップの実績の帯(数字は毎ビルドで自動集計。公開した予想=結果確定済みレース数を100単位で切り捨て) */
+function trustStrip(races: Race[]): string {
+  const published = Math.floor(races.filter((r) => r.status === "verified" && r.result).length / 100) * 100;
+  const racers = new Set(races.flatMap((r) => r.entries.map((e) => e.regNo).filter(Boolean))).size;
+  const items = ["全24場・毎日全レース", "5分ごとに更新", `公開した予想 ${published.toLocaleString()}レース`, `選手${racers.toLocaleString()}人分のデータ`];
+  return `<p class="trust-strip" style="margin:8px 0 0; display:flex; flex-wrap:wrap; gap:4px 0; font-size:12.5px; font-weight:700; color:var(--text);">${items.map((x, i) => `<span style="white-space:nowrap;">${i > 0 ? '<span style="color:var(--dim); font-weight:400; margin:0 8px;">｜</span>' : ""}${x}</span>`).join("")}</p>`;
+}
+
 function collectRacers(races: Race[]): Map<string, RacerAgg> {
   const map = new Map<string, RacerAgg>();
   const sorted = [...races].sort((a, b) => a.dateISO.localeCompare(b.dateISO));
@@ -1994,6 +2002,7 @@ ${allDone ? '<span style="color:var(--dim); font-size:11.5px; margin-left:auto;"
 <div class="card" style="margin-bottom:18px; padding:14px 16px;">
 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
 <h2 style="font-size:15px; margin:0;">レースへジャンプ <span style="color:var(--dim); font-size:11.5px; font-weight:400;">会場×R・水色は次の締切・${hmJst(BUILD_ISO)}更新</span></h2>
+<span id="jg-clock" aria-live="off" style="font-size:12.5px; font-weight:700; color:var(--text); white-space:nowrap;"></span>
 <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap;"><a href="${base}today/main-races/">各場12R本命</a><a href="${base}today/night/">ナイター</a><a href="${base}today/manshu/">万舟狙い目</a></div>
 </div>
 <p class="fav-hint" style="color:var(--dim); font-size:11.5px; margin:0 0 4px;">☆を押すと会場をお気に入り登録でき、このページの一番上にその会場の次のレースが出ます(この端末に保存・登録不要)。</p>
@@ -2290,6 +2299,7 @@ async function main() {
     const live = openCnt > 0;
     indexHtml = fill(indexHtml, {
       BASE: indexBase, SITE_URL, GA_SNIPPET: gaSnippet(),
+      TRUST_STRIP: trustStrip(races),
       LIVE_CLASS: live ? "live" : "",
       CHECKED_ISO: BUILD_ISO,
       LIVE_TEXT: live

@@ -3,7 +3,9 @@
  * - 横幅の広い画面(1600px以上・本文の右の余白)では右側に大きな時計(現在時刻と、全場で一番近い締切)を表示 */
 (function () {
   var els = document.querySelectorAll(".jg-next[data-close]");
-  if (!els.length) return;
+  // 画面幅を問わず「レースへジャンプ」の見出し横に小さな時計を出す(大時計は幅1600px以上のみ。2026-12-10)
+  var inline = document.getElementById("jg-clock");
+  if (!els.length && !inline) return;
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var clock = null;
   if (window.matchMedia && window.matchMedia("(min-width: 1600px)").matches) {
@@ -28,6 +30,20 @@
       if (el.getAttribute("data-col") !== c) { el.setAttribute("data-col", c); el.style.color = c; }
       if (!best || diff < best.diff) best = { diff: diff, el: el };
     });
+    var jn = new Date(now + 9 * 3600000);
+    var hm = pad(jn.getUTCHours()) + ":" + pad(jn.getUTCMinutes());
+    if (inline) {
+      var itxt, icol = "var(--text)";
+      if (best) {
+        var bm = Math.floor(best.diff / 60000);
+        itxt = "🕒 " + hm + " ・ 次の締切 " + best.el.getAttribute("data-venue") + best.el.getAttribute("data-race") + "R " + (bm >= 1 ? "あと" + bm + "分" : "まもなく");
+        icol = best.diff <= 5 * 60000 ? "#ff5a5a" : best.diff <= 10 * 60000 ? "#ffd84d" : "var(--text)";
+      } else {
+        itxt = "🕒 " + hm + " ・ 本日の締切はすべて終了";
+      }
+      if (inline.textContent !== itxt) inline.textContent = itxt;
+      if (inline.getAttribute("data-col") !== icol) { inline.setAttribute("data-col", icol); inline.style.color = icol; }
+    }
     if (clock) {
       // 毎秒の書き換えで数字がちらつくという声(2026-12-09)を受け、秒は出さず「分」単位で表示。
       // 要素は最初に1回だけ作り、文字が変わったときだけ差し替える

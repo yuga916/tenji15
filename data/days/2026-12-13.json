@@ -7,21 +7,21 @@
     "raceNo": 1,
     "name": "朝1戦",
     "seriesTitle": "ボートレース唐 津 12月13日 さとふる杯 第 4日",
-    "status": "pre",
+    "status": "signal",
     "closeTime": "08:35",
-    "windDir": "—",
-    "windSpeed": 0,
-    "wave": 0,
+    "windDir": "曇",
+    "windSpeed": 3,
+    "wave": 3,
     "inEscapeProbPre": 86,
     "inEscapeProb": 86,
-    "inNote": "唐津の基準値(53%)を1号艇と対抗勢の力関係で補正した事前値です。展示確定後に更新されます。",
+    "inNote": "展示タイム公開前のため、現在は事前評価ベースの86%です(展示公開後5分以内に更新)。",
     "kimarite": {
       "nige": 0.86,
       "makuri": 0.06,
       "sashi": 0.06,
       "other": 0.02
     },
-    "kimariteNote": "事前のスリット想定は枠なり。展示ST確定後に更新されます。",
+    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
     "entries": [
       {
         "lane": 1,
@@ -33,7 +33,13 @@
         "motorRate": 23.53,
         "weight": 55,
         "preProb": 0.76,
-        "aiProb": 0.76
+        "aiProb": 0.736,
+        "exWeight": 53.3,
+        "liveNotes": [
+          "体重が番組表より1.7kg減(55→53.3kg)=軽量化でプラス",
+          "風3mでイン評価を補正(×0.97)"
+        ],
+        "marketProb": 0.453
       },
       {
         "lane": 2,
@@ -45,7 +51,9 @@
         "motorRate": 43.4,
         "weight": 52,
         "preProb": 0.093,
-        "aiProb": 0.093
+        "aiProb": 0.099,
+        "exWeight": 52,
+        "marketProb": 0.034
       },
       {
         "lane": 3,
@@ -57,7 +65,12 @@
         "motorRate": 36.17,
         "weight": 55,
         "preProb": 0.084,
-        "aiProb": 0.084
+        "aiProb": 0.092,
+        "exWeight": 53.3,
+        "liveNotes": [
+          "体重が番組表より1.7kg減(55→53.3kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.034
       },
       {
         "lane": 4,
@@ -69,7 +82,9 @@
         "motorRate": 17.02,
         "weight": 49,
         "preProb": 0.034,
-        "aiProb": 0.034
+        "aiProb": 0.036,
+        "exWeight": 49.5,
+        "marketProb": 0.034
       },
       {
         "lane": 5,
@@ -81,7 +96,9 @@
         "motorRate": 43.4,
         "weight": 54,
         "preProb": 0.025,
-        "aiProb": 0.025
+        "aiProb": 0.027,
+        "exWeight": 53.1,
+        "marketProb": 0.034
       },
       {
         "lane": 6,
@@ -93,13 +110,49 @@
         "motorRate": 24.49,
         "weight": 54,
         "preProb": 0.004,
-        "aiProb": 0.004
+        "aiProb": 0.011,
+        "exWeight": 52.7,
+        "liveNotes": [
+          "体重が番組表より1.3kg減(54→52.7kg)=軽量化でプラス"
+        ],
+        "marketProb": 0.412
       }
     ],
-    "signals": [],
-    "verdict": "事前評価: 唐津のイン逃げ確率は86%想定。本命候補は1号艇・下寺秀和(A1・事前勝率76%)、対抗は2号艇・川崎誠志(同9%)。これは展示前の暫定です。締切15分前の展示反映後、歪みが出ればシグナルが点灯します。",
-    "updatedAt": "2026-12-12T23:00:30.973Z",
-    "modelVersion": "v0.4.0-multifactor"
+    "signals": [
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "up",
+        "text": "1号艇・下寺秀和: AI評価74%に対し市場は45%。+28ptの歪み(市場が織り込んでいない可能性)。"
+      },
+      {
+        "time": "08:10",
+        "type": "gap",
+        "impact": "down",
+        "text": "6号艇・甲斐貴大: 市場41%に対しAI評価は1%。過剰人気の可能性。"
+      },
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "up",
+        "text": "1号艇・下寺秀和: 体重が番組表より1.7kg減(55→53.3kg)=軽量化でプラス／風3mでイン評価を補正(×0.97)"
+      },
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "up",
+        "text": "3号艇・新田洋一: 体重が番組表より1.7kg減(55→53.3kg)=軽量化でプラス"
+      },
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "up",
+        "text": "6号艇・甲斐貴大: 体重が番組表より1.3kg減(54→52.7kg)=軽量化でプラス"
+      }
+    ],
+    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・下寺秀和(現時点のAI勝率74%)。展示タイムの公開後5分以内に最終評価へ更新します。妙味は1号艇・下寺秀和(歪み+28pt)。イン逃げ確率は86%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-12T23:10:58.563Z",
+    "modelVersion": "v0.4.0-live"
   },
   {
     "raceId": "karatsu-2026-12-13-2",

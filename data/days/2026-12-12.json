@@ -5564,18 +5564,18 @@
     "status": "signal",
     "closeTime": "16:35",
     "windDir": "晴",
-    "windSpeed": 2,
-    "wave": 2,
+    "windSpeed": 4,
+    "wave": 4,
     "inEscapeProbPre": 35,
-    "inEscapeProb": 35,
-    "inNote": "展示タイム公開前のため、現在は事前評価ベースの35%です(展示公開後5分以内に更新)。",
+    "inEscapeProb": 32,
+    "inNote": "事前35%から展示反映で32%に更新。1号艇の展示偏差は-0.8σ。",
     "kimarite": {
-      "nige": 0.35,
-      "makuri": 0.29,
-      "sashi": 0.27,
-      "other": 0.08
+      "nige": 0.32,
+      "makuri": 0.31,
+      "sashi": 0.29,
+      "other": 0.09
     },
-    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
+    "kimariteNote": "展示ST・展示タイムを反映した展開確率です。",
     "entries": [
       {
         "lane": 1,
@@ -5587,12 +5587,19 @@
         "motorRate": 33.33,
         "weight": 50,
         "preProb": 0.382,
-        "aiProb": 0.375,
+        "aiProb": 0.215,
         "exWeight": 51.5,
         "liveNotes": [
-          "体重が番組表より1.5kg増(50→51.5kg)でマイナス"
+          "体重が番組表より1.5kg増(50→51.5kg)でマイナス",
+          "風4mでイン評価を補正(×0.97)"
         ],
-        "marketProb": 0.074
+        "marketProb": 0.515,
+        "exTime": 6.9,
+        "exDev": -0.8,
+        "course": 1,
+        "exCourse": 1,
+        "exSt": 0.09,
+        "tilt": 0
       },
       {
         "lane": 2,
@@ -5604,9 +5611,15 @@
         "motorRate": 12.5,
         "weight": 47,
         "preProb": 0.372,
-        "aiProb": 0.377,
+        "aiProb": 0.599,
         "exWeight": 47,
-        "marketProb": 0.42
+        "marketProb": 0.328,
+        "exTime": 6.81,
+        "exDev": 2,
+        "course": 2,
+        "exCourse": 2,
+        "exSt": 0.15,
+        "tilt": -0.5
       },
       {
         "lane": 3,
@@ -5618,12 +5631,18 @@
         "motorRate": 50,
         "weight": 51,
         "preProb": 0.05,
-        "aiProb": 0.049,
+        "aiProb": 0.036,
         "exWeight": 52,
         "liveNotes": [
           "体重が番組表より1.0kg増(51→52kg)でマイナス"
         ],
-        "marketProb": 0.024
+        "marketProb": 0.07,
+        "exTime": 6.88,
+        "exDev": -0.2,
+        "course": 3,
+        "exCourse": 3,
+        "exSt": 0.05,
+        "tilt": 0
       },
       {
         "lane": 4,
@@ -5635,9 +5654,15 @@
         "motorRate": 33.33,
         "weight": 54,
         "preProb": 0.076,
-        "aiProb": 0.077,
+        "aiProb": 0.051,
         "exWeight": 53.9,
-        "marketProb": 0.35
+        "marketProb": 0.035,
+        "exTime": 6.89,
+        "exDev": -0.5,
+        "course": 4,
+        "exCourse": 4,
+        "exSt": 0.23,
+        "tilt": 0
       },
       {
         "lane": 5,
@@ -5649,9 +5674,15 @@
         "motorRate": 40,
         "weight": 53,
         "preProb": 0.08,
-        "aiProb": 0.081,
+        "aiProb": 0.076,
         "exWeight": 52.9,
-        "marketProb": 0.024
+        "marketProb": 0.035,
+        "exTime": 6.86,
+        "exDev": 0.5,
+        "course": 5,
+        "exCourse": 5,
+        "exSt": 0.13,
+        "tilt": -0.5
       },
       {
         "lane": 6,
@@ -5663,39 +5694,51 @@
         "motorRate": 66.67,
         "weight": 54,
         "preProb": 0.04,
-        "aiProb": 0.041,
+        "aiProb": 0.022,
         "exWeight": 54.8,
-        "marketProb": 0.108
+        "marketProb": 0.017,
+        "exTime": 6.91,
+        "exDev": -1.1,
+        "course": 6,
+        "exCourse": 6,
+        "exSt": 0.09,
+        "tilt": 0
       }
     ],
     "signals": [
       {
-        "time": "16:21",
+        "time": "16:25",
+        "type": "extime",
+        "impact": "up",
+        "text": "2号艇・浜田亜理の展示タイムがレース内偏差+2σ。当日気配が上向きのサイン。"
+      },
+      {
+        "time": "16:25",
+        "type": "gap",
+        "impact": "down",
+        "text": "1号艇・長谷川充: 市場52%に対しAI評価は22%。過剰人気の可能性。"
+      },
+      {
+        "time": "16:25",
         "type": "gap",
         "impact": "up",
-        "text": "1号艇・長谷川充: AI評価38%に対し市場は7%。+30ptの歪み(市場が織り込んでいない可能性)。"
+        "text": "2号艇・浜田亜理: AI評価60%に対し市場は33%。+27ptの歪み(市場が織り込んでいない可能性)。"
       },
       {
-        "time": "16:21",
-        "type": "gap",
-        "impact": "down",
-        "text": "4号艇・石原光: 市場35%に対しAI評価は8%。過剰人気の可能性。"
-      },
-      {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
-        "text": "1号艇・長谷川充: 体重が番組表より1.5kg増(50→51.5kg)でマイナス"
+        "text": "1号艇・長谷川充: 体重が番組表より1.5kg増(50→51.5kg)でマイナス／風4mでイン評価を補正(×0.97)"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "3号艇・森智哉: 体重が番組表より1.0kg増(51→52kg)でマイナス"
       }
     ],
-    "verdict": "直前評価(展示タイム公開待ち): 本命候補は2号艇・浜田亜理(現時点のAI勝率38%)。展示タイムの公開後5分以内に最終評価へ更新します。妙味は1号艇・長谷川充(歪み+30pt)。イン逃げ確率は35%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:21:03.051Z",
+    "verdict": "直前最終評価: 本命候補は2号艇・浜田亜理(展示反映後AI勝率60%)。妙味は2号艇・浜田亜理(歪み+27pt)。イン逃げ確率は32%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-12T07:25:33.286Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -7030,56 +7073,56 @@
     ],
     "signals": [
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "extime",
         "impact": "down",
         "text": "2号艇・高橋直哉の展示タイムがレース内偏差-1.6σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "gap",
         "impact": "down",
         "text": "1号艇・石井孝之: 市場65%に対しAI評価は39%。過剰人気の可能性。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "gap",
         "impact": "up",
         "text": "5号艇・徳増秀樹: AI評価18%に対し市場は10%。+8ptの歪み(市場が織り込んでいない可能性)。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "gap",
         "impact": "up",
         "text": "6号艇・長野壮志: AI評価17%に対し市場は6%。+11ptの歪み(市場が織り込んでいない可能性)。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "1号艇・石井孝之: 体重が番組表より1.0kg減(56→55kg)=軽量化でプラス／風4mでイン評価を補正(×0.97)"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "3号艇・大久保信: 体重が番組表より2.9kg減(55→52.1kg)=軽量化でプラス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "4号艇・大塚雅治: 体重が番組表より2.7kg減(55→52.3kg)=軽量化でプラス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "6号艇・長野壮志: 体重が番組表より2.6kg減(57→54.4kg)=軽量化でプラス"
       }
     ],
     "verdict": "直前最終評価: 本命候補は1号艇・石井孝之(展示反映後AI勝率39%)。妙味は6号艇・長野壮志(歪み+11pt)。イン逃げ確率は40%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:21:16.915Z",
+    "updatedAt": "2026-12-12T07:25:49.905Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -7093,18 +7136,18 @@
     "status": "signal",
     "closeTime": "16:43",
     "windDir": "晴",
-    "windSpeed": 4,
-    "wave": 4,
+    "windSpeed": 3,
+    "wave": 3,
     "inEscapeProbPre": 72,
-    "inEscapeProb": 72,
-    "inNote": "展示タイム公開前のため、現在は事前評価ベースの72%です(展示公開後5分以内に更新)。",
+    "inEscapeProb": 77,
+    "inNote": "事前72%から展示反映で77%に更新。1号艇の展示偏差は+1.2σ。",
     "kimarite": {
-      "nige": 0.72,
-      "makuri": 0.13,
-      "sashi": 0.12,
-      "other": 0.04
+      "nige": 0.77,
+      "makuri": 0.1,
+      "sashi": 0.1,
+      "other": 0.03
     },
-    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
+    "kimariteNote": "展示ST・展示タイムを反映した展開確率です。",
     "entries": [
       {
         "lane": 1,
@@ -7116,12 +7159,17 @@
         "motorRate": 41.1,
         "weight": 53,
         "preProb": 0.745,
-        "aiProb": 0.855,
+        "aiProb": 0.863,
         "exWeight": 52,
         "liveNotes": [
           "体重が番組表より1.0kg減(53→52kg)=軽量化でプラス",
-          "風4mでイン評価を補正(×0.97)"
-        ]
+          "風3mでイン評価を補正(×0.97)"
+        ],
+        "exTime": 6.73,
+        "exDev": 1.2,
+        "course": 1,
+        "exCourse": 1,
+        "tilt": 0
       },
       {
         "lane": 2,
@@ -7149,8 +7197,13 @@
         "motorRate": 48.25,
         "weight": 51,
         "preProb": 0.059,
-        "aiProb": 0.083,
-        "exWeight": 51.5
+        "aiProb": 0.072,
+        "exWeight": 51.5,
+        "exTime": 6.78,
+        "exDev": 0.3,
+        "course": 2,
+        "exCourse": 2,
+        "tilt": 0
       },
       {
         "lane": 4,
@@ -7162,11 +7215,16 @@
         "motorRate": 21.95,
         "weight": 57,
         "preProb": 0.013,
-        "aiProb": 0.019,
+        "aiProb": 0.012,
         "exWeight": 55.4,
         "liveNotes": [
           "体重が番組表より1.6kg減(57→55.4kg)=軽量化でプラス"
-        ]
+        ],
+        "exTime": 6.83,
+        "exDev": -0.7,
+        "course": 3,
+        "exCourse": 3,
+        "tilt": 0
       },
       {
         "lane": 5,
@@ -7178,8 +7236,13 @@
         "motorRate": 29.17,
         "weight": 52,
         "preProb": 0.014,
-        "aiProb": 0.02,
-        "exWeight": 52.2
+        "aiProb": 0.013,
+        "exWeight": 52.2,
+        "exTime": 6.88,
+        "exDev": -1.6,
+        "course": 4,
+        "exCourse": 4,
+        "tilt": 0
       },
       {
         "lane": 6,
@@ -7191,44 +7254,55 @@
         "motorRate": 15.97,
         "weight": 52,
         "preProb": 0.017,
-        "aiProb": 0.023,
+        "aiProb": 0.041,
         "exWeight": 52,
         "parts": [
           "リング×2"
         ],
         "liveNotes": [
           "部品交換(リング×2)=足に不満があり手を入れたサインでマイナス"
-        ]
+        ],
+        "exTime": 6.75,
+        "exDev": 0.8,
+        "course": 5,
+        "exCourse": 5,
+        "tilt": 0
       }
     ],
     "signals": [
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "scratch",
         "impact": "neutral",
         "text": "2号艇・和田拓也は欠場。残り5艇でAI勝率を再計算しました。"
       },
       {
-        "time": "16:21",
-        "type": "parts",
-        "impact": "up",
-        "text": "1号艇・出畑孝典: 体重が番組表より1.0kg減(53→52kg)=軽量化でプラス／風4mでイン評価を補正(×0.97)"
+        "time": "16:25",
+        "type": "extime",
+        "impact": "down",
+        "text": "5号艇・塩崎優司の展示タイムがレース内偏差-1.6σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
+        "type": "parts",
+        "impact": "up",
+        "text": "1号艇・出畑孝典: 体重が番組表より1.0kg減(53→52kg)=軽量化でプラス／風3mでイン評価を補正(×0.97)"
+      },
+      {
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "4号艇・山本幸也: 体重が番組表より1.6kg減(57→55.4kg)=軽量化でプラス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "6号艇・藤原碧生: 部品交換(リング×2)=足に不満があり手を入れたサインでマイナス"
       }
     ],
-    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・出畑孝典(現時点のAI勝率86%)。展示タイムの公開後5分以内に最終評価へ更新します。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は72%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:21:06.486Z",
+    "verdict": "直前最終評価: 本命候補は1号艇・出畑孝典(展示反映後AI勝率86%)。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は77%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-12T07:25:36.626Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -15343,38 +15417,38 @@
     ],
     "signals": [
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "extime",
         "impact": "up",
         "text": "1号艇・田中和也の展示タイムがレース内偏差+1.8σ。当日気配が上向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "extime",
         "impact": "down",
         "text": "6号艇・石井伸長の展示タイムがレース内偏差-1.3σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "2号艇・柘植政浩: 体重が番組表より1.0kg減(52→51kg)=軽量化でプラス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "3号艇・角谷健吾: 体重が番組表より1.0kg減(52→51kg)=軽量化でプラス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "4号艇・河合佑樹: 体重が番組表より1.0kg減(53→52kg)=軽量化でプラス"
       }
     ],
     "verdict": "直前最終評価: 本命候補は1号艇・田中和也(展示反映後AI勝率68%)。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は48%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:21:13.442Z",
+    "updatedAt": "2026-12-12T07:25:46.614Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -17673,50 +17747,50 @@
     ],
     "signals": [
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "scratch",
         "impact": "neutral",
         "text": "6号艇・嶋田有里は欠場。残り5艇でAI勝率を再計算しました。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "extime",
         "impact": "up",
         "text": "1号艇・大山千広の展示タイムがレース内偏差+1.5σ。当日気配が上向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "extime",
         "impact": "down",
         "text": "4号艇・海野ゆかの展示タイムがレース内偏差-1.4σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "formation",
         "impact": "neutral",
         "text": "進入が枠なりから変化()。全艇の勝率をコース基準で再計算しました。"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "neutral",
         "text": "1号艇・大山千広: 風4mでイン評価を補正(×0.97)"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "4号艇・海野ゆか: 体重が番組表より1.5kg増(44→45.5kg)でマイナス"
       },
       {
-        "time": "16:21",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "5号艇・山崎小葉: 体重が番組表より1.5kg増(43→44.5kg)でマイナス"
       }
     ],
     "verdict": "直前最終評価: 本命候補は1号艇・大山千広(展示反映後AI勝率80%)。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は76%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:21:10.020Z",
+    "updatedAt": "2026-12-12T07:25:43.272Z",
     "modelVersion": "v0.4.0-live"
   },
   {
@@ -18132,7 +18206,7 @@
         "liveNotes": [
           "体重が番組表より1.7kg減(57→55.3kg)=軽量化でプラス"
         ],
-        "marketProb": 0.394,
+        "marketProb": 0.41,
         "exTime": 6.81,
         "exDev": 0.2,
         "course": 1,
@@ -18155,7 +18229,7 @@
         "liveNotes": [
           "体重が番組表より2.0kg増(50→52kg)でマイナス"
         ],
-        "marketProb": 0.059,
+        "marketProb": 0.048,
         "exTime": 6.81,
         "exDev": 0.2,
         "course": 2,
@@ -18175,7 +18249,7 @@
         "preProb": 0.54,
         "aiProb": 0.499,
         "exWeight": 52,
-        "marketProb": 0.267,
+        "marketProb": 0.369,
         "exTime": 6.82,
         "exDev": -0.2,
         "course": 3,
@@ -18195,7 +18269,7 @@
         "preProb": 0.058,
         "aiProb": 0.031,
         "exWeight": 53.3,
-        "marketProb": 0.048,
+        "marketProb": 0.029,
         "exTime": 6.85,
         "exDev": -1.7,
         "course": 4,
@@ -18222,7 +18296,7 @@
         "liveNotes": [
           "体重が番組表より1.0kg増(50→51kg)でマイナス"
         ],
-        "marketProb": 0.178,
+        "marketProb": 0.11,
         "exTime": 6.78,
         "exDev": 1.7,
         "course": 5,
@@ -18251,73 +18325,67 @@
         "exCourse": 6,
         "exSt": 0.02,
         "tilt": -0.5,
-        "marketProb": 0.053
+        "marketProb": 0.033
       }
     ],
     "signals": [
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "extime",
         "impact": "down",
         "text": "4号艇・山本景士の展示タイムがレース内偏差-1.7σ。当日気配が下向きのサイン。"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "extime",
         "impact": "up",
         "text": "5号艇・小野勇作の展示タイムがレース内偏差+1.7σ。当日気配が上向きのサイン。"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "gap",
         "impact": "down",
-        "text": "1号艇・吉田和仁: 市場39%に対しAI評価は29%。過剰人気の可能性。"
+        "text": "1号艇・吉田和仁: 市場41%に対しAI評価は29%。過剰人気の可能性。"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "gap",
         "impact": "up",
-        "text": "3号艇・秦英悟: AI評価50%に対し市場は27%。+23ptの歪み(市場が織り込んでいない可能性)。"
+        "text": "3号艇・秦英悟: AI評価50%に対し市場は37%。+13ptの歪み(市場が織り込んでいない可能性)。"
       },
       {
-        "time": "16:20",
-        "type": "gap",
-        "impact": "down",
-        "text": "5号艇・小野勇作: 市場18%に対しAI評価は10%。過剰人気の可能性。"
-      },
-      {
-        "time": "16:20",
+        "time": "16:25",
         "type": "parts",
         "impact": "up",
         "text": "1号艇・吉田和仁: 体重が番組表より1.7kg減(57→55.3kg)=軽量化でプラス"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "2号艇・松田憲幸: 体重が番組表より2.0kg増(50→52kg)でマイナス"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "4号艇・山本景士: 新プロペラに交換=まだ合っていない可能性でマイナス"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "5号艇・小野勇作: 体重が番組表より1.0kg増(50→51kg)でマイナス"
       },
       {
-        "time": "16:20",
+        "time": "16:25",
         "type": "parts",
         "impact": "down",
         "text": "6号艇・金子貴志: 体重が番組表より1.0kg増(49→50kg)でマイナス"
       }
     ],
-    "verdict": "直前最終評価: 本命候補は3号艇・秦英悟(展示反映後AI勝率50%)。妙味は3号艇・秦英悟(歪み+23pt)。イン逃げ確率は34%。オッズは締切まで変動します。",
-    "updatedAt": "2026-12-12T07:20:59.588Z",
+    "verdict": "直前最終評価: 本命候補は3号艇・秦英悟(展示反映後AI勝率50%)。妙味は3号艇・秦英悟(歪み+13pt)。イン逃げ確率は34%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-12T07:25:39.937Z",
     "modelVersion": "v0.4.0-live"
   },
   {

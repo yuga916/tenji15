@@ -7350,21 +7350,21 @@
     "dateISO": "2026-12-15",
     "raceNo": 1,
     "name": "予選",
-    "status": "pre",
+    "status": "signal",
     "closeTime": "08:35",
-    "windDir": "—",
-    "windSpeed": 0,
-    "wave": 0,
+    "windDir": "晴",
+    "windSpeed": 1,
+    "wave": 1,
     "inEscapeProbPre": 54,
     "inEscapeProb": 54,
-    "inNote": "鳴門の基準値(50%)を1号艇と対抗勢の力関係で補正した事前値です。展示確定後に更新されます。",
+    "inNote": "展示タイム公開前のため、現在は事前評価ベースの54%です(展示公開後5分以内に更新)。",
     "kimarite": {
       "nige": 0.54,
       "makuri": 0.21,
       "sashi": 0.19,
       "other": 0.06
     },
-    "kimariteNote": "事前のスリット想定は枠なり。展示ST確定後に更新されます。",
+    "kimariteNote": "展示タイム公開前のため、事前評価ベースの展開確率です(展示公開後に更新)。",
     "entries": [
       {
         "lane": 1,
@@ -7376,7 +7376,8 @@
         "motorRate": 32.85,
         "weight": 54,
         "preProb": 0.599,
-        "aiProb": 0.599
+        "aiProb": 0.602,
+        "exWeight": 53.7
       },
       {
         "lane": 2,
@@ -7388,7 +7389,8 @@
         "motorRate": 32.17,
         "weight": 54,
         "preProb": 0.107,
-        "aiProb": 0.107
+        "aiProb": 0.107,
+        "exWeight": 53.7
       },
       {
         "lane": 3,
@@ -7400,7 +7402,11 @@
         "motorRate": 30.6,
         "weight": 50,
         "preProb": 0.172,
-        "aiProb": 0.172
+        "aiProb": 0.168,
+        "exWeight": 51,
+        "liveNotes": [
+          "体重が番組表より1.0kg増(50→51kg)でマイナス"
+        ]
       },
       {
         "lane": 4,
@@ -7412,7 +7418,8 @@
         "motorRate": 34.56,
         "weight": 53,
         "preProb": 0.038,
-        "aiProb": 0.038
+        "aiProb": 0.038,
+        "exWeight": 52.2
       },
       {
         "lane": 5,
@@ -7424,7 +7431,8 @@
         "motorRate": 35.53,
         "weight": 52,
         "preProb": 0.075,
-        "aiProb": 0.075
+        "aiProb": 0.075,
+        "exWeight": 52.4
       },
       {
         "lane": 6,
@@ -7436,13 +7444,21 @@
         "motorRate": 37.86,
         "weight": 52,
         "preProb": 0.01,
-        "aiProb": 0.01
+        "aiProb": 0.01,
+        "exWeight": 52.4
       }
     ],
-    "signals": [],
-    "verdict": "事前評価: 鳴門のイン逃げ確率は54%想定。本命候補は1号艇・川崎智幸(A2・事前勝率60%)、対抗は3号艇・黒崎竜也(同17%)。これは展示前の暫定です。締切15分前の展示反映後、歪みが出ればシグナルが点灯します。",
-    "updatedAt": "2026-12-14T23:00:49.178Z",
-    "modelVersion": "v0.4.0-multifactor"
+    "signals": [
+      {
+        "time": "08:10",
+        "type": "parts",
+        "impact": "down",
+        "text": "3号艇・黒崎竜也: 体重が番組表より1.0kg増(50→51kg)でマイナス"
+      }
+    ],
+    "verdict": "直前評価(展示タイム公開待ち): 本命候補は1号艇・川崎智幸(現時点のAI勝率60%)。展示タイムの公開後5分以内に最終評価へ更新します。市場と AI の評価に大きな歪みは検出されていません。イン逃げ確率は54%。オッズは締切まで変動します。",
+    "updatedAt": "2026-12-14T23:10:31.397Z",
+    "modelVersion": "v0.4.0-live"
   },
   {
     "raceId": "naruto-2026-12-15-2",

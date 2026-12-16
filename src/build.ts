@@ -56,6 +56,8 @@ export function cleanSeriesTitle(t?: string): string | undefined {
   if (!t) return t;
   let s = t.replace(/^ボートレース.*?\d{1,2}月\s*\d{1,2}日\s*/, "").replace(/\s*第\s*\d+\s*日\s*$/, "");
   s = s.replace(/[\s　]+/g, " ").trim();
+  // 番組表の節名は固定幅で切れるため、末尾に残った区切り記号(「第41回グランプリ／」等)を落とす
+  s = s.replace(/[／/・,、\-－]+$/, "").trim();
   return s || t.trim();
 }
 
